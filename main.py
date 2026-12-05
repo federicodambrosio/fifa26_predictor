@@ -693,7 +693,11 @@ def predict_match_stochastic(
 
 def report_missing_rankings(matches: pd.DataFrame, rank_map: dict[str, float]) -> None:
     """Print a warning for fixture teams that have no ranking entry."""
-    if matches.empty or "team1" not in matches.columns or "team2" not in matches.columns:
+    if (
+        matches.empty
+        or "team1" not in matches.columns
+        or "team2" not in matches.columns
+    ):
         return
     teams = set(matches["team1"]).union(matches["team2"])
     missing = sorted(

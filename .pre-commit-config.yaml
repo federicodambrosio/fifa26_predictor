@@ -1,0 +1,33 @@
+# Pre-commit hooks for fifa26.
+#
+# All hooks are `local` and delegate to the project's uv-managed toolchain, so
+# the ruff and pytest versions that run here are exactly the ones pinned in
+# uv.lock (pyproject.toml declares requires-python ">=3.14" and ruff
+# target-version "py314", which needs a matching ruff release).
+#
+# Install once with `pre-commit install`, then the hook runs automatically on
+# commit; run on demand with `pre-commit run --all-files`.
+minimum_pre_commit_version: "3.0.0"
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check (lint, autofix)
+        entry: uv run ruff check --fix
+        language: system
+        types: [python]
+        require_serial: true
+
+      - id: ruff-format
+        name: ruff format (autofix)
+        entry: uv run ruff format
+        language: system
+        types: [python]
+        require_serial: true
+
+      - id: pytest
+        name: pytest
+        entry: uv run pytest -q
+        language: system
+        pass_filenames: false
+        always_run: true
