@@ -13,6 +13,7 @@ from main import export_match_predictions, load_matches
 def test_load_matches_includes_third_place_when_requesting_final_round(
     tmp_path: Path,
 ) -> None:
+    """Loading the final round should also match the third-place match."""
     worldcup_path = tmp_path / "worldcup.json"
     worldcup_data = {
         "matches": [
@@ -44,6 +45,7 @@ def test_load_matches_includes_third_place_when_requesting_final_round(
 
 
 def test_export_match_predictions_sorts_by_match_datetime(tmp_path: Path) -> None:
+    """Exported predictions should be sorted chronologically by match datetime."""
     predictions = pd.DataFrame(
         [
             {

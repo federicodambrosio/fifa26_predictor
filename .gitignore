@@ -5,6 +5,7 @@ build/
 dist/
 wheels/
 *.egg-info
+.coverage
 
 # Virtual environments
 .venv/
@@ -24,3 +25,15 @@ wheels/
 .vscode/
 .DS_Store
 *.swp
+
+# Model outputs: every run of `python main.py` writes its CSV exports to the
+# repository root, so ignore them there only. Input data under `data/`
+# (e.g. data/results.csv) stays tracked, which is why these patterns are
+# root-anchored instead of a blanket `*.csv`.
+/predicted_*.csv
+/montecarlo_*.csv
+/backtest_*.csv
+/worldcup_backtest_*.csv
+
+# Dedicated output directory, if exports are ever redirected here
+/outputs/
